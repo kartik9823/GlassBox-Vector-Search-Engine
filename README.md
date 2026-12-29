@@ -341,6 +341,16 @@ Recompile and restart.
 
 ---
 
+## Future Updates & Roadmap
+
+- **Multi-Provider Cloud LLM Support:** Integrate external LLM API keys (**Gemini**, **Groq**, **Mistral**, and other compatible providers) so the **Documents** and **Ask AI (RAG)** features work seamlessly in deployed cloud environments, not just with local Ollama.
+- **Orchestrated API Key Failover:** Build a smart request orchestrator across multiple configured API keys/providers:
+  - When one provider's API key hits its rate limit or quota, automatically route the request to the remaining providers simultaneously/as a fallback **without surfacing an error** to the user.
+  - Ensure the user still receives a valid response as long as at least one provider is available.
+- **Graceful Quota Exhaustion Alert:** If **all** configured API keys are exhausted, display a clear pop-up/error notification explaining that the API rate limits have been reached for the current time period and prompting the user to try again later.
+
+---
+
 ## License
 
 MIT — use this however you want.
