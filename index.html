@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>VectorDB — HNSW + RAG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlassBox Vector Search Engine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +20,20 @@
   --muted:  #4a4a6a;
   --red:    #f38ba8;
   --green:  #a6e3a1;
+}
+:root[data-theme="light"] {
+  --bg:     #f4f6fb;
+  --card:   #ffffff;
+  --border: #dde2ef;
+  --cs:     #0284c7;
+  --math:   #7c3aed;
+  --food:   #d97706;
+  --sports: #059669;
+  --accent: #4f46e5;
+  --text:   #1e293b;
+  --muted:  #64748b;
+  --red:    #dc2626;
+  --green:  #16a34a;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -155,17 +170,32 @@ button {
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.theme-btn {
+  width: auto; padding: 4px 10px; font-size: 11px; border-radius: 10px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  cursor: pointer; transition: all .2s;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 960px) {
+  body { height: auto; overflow-y: auto; }
+  header { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+  header h1 { font-size: 14px; letter-spacing: 2px; }
+  .layout { flex-direction: column; overflow: visible; }
+  .left-panel, .right-panel { width: 100%; border-right: none; border-left: none; border-bottom: 1px solid var(--border); overflow-y: visible; }
+  .center-panel { min-height: 360px; height: 50vh; border-bottom: 1px solid var(--border); }
+}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>padhowithPratyush</h1>
+  <h1>GlassBox Vector Search Engine</h1>
   <span class="badge hl">HNSW</span>
   <span class="badge">KD-TREE</span>
   <span class="badge">BRUTE FORCE</span>
   <span class="badge" id="ollamaBadge">OLLAMA…</span>
   <span id="statsLabel">loading…</span>
+  <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle Day / Night mode">☀️ Day</button>
 </header>
 
 <div class="layout">
@@ -846,6 +876,26 @@ function toggleCtx(i) {
   const el=document.getElementById('ctx-'+i);
   el.style.display=el.style.display==='block'?'none':'block';
 }
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const next = isLight ? 'dark' : 'light';
+  if (next === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  localStorage.setItem('glassbox_theme', next);
+  document.getElementById('themeToggle').textContent = next === 'light' ? '🌙 Night' : '☀️ Day';
+}
+
+(function initTheme() {
+  if (localStorage.getItem('glassbox_theme') === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    const btn = document.getElementById('themeToggle');
+    if (btn) btn.textContent = '🌙 Night';
+  }
+})();
 
 // ════════════════════════════════════════════════════════════
 //  BOOT

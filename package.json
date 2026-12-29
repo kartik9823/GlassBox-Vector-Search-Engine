@@ -1,0 +1,14 @@
+{
+  "name": "glassbox-vector-search-engine",
+  "version": "1.0.0",
+  "description": "GlassBox Vector Search Engine - HNSW, KD-Tree, Brute Force & RAG pipeline in Node.js",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
